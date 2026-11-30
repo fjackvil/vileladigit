@@ -56,7 +56,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 <header class="hero"><div class="in"><span class="tag">Data Challenge Xperiun · Fase 2 (T03) · Equipe Olist Squad</span>
 <h1>Farma Xperiun: do dado bruto à decisão</h1>
 <p>Como transformamos quase 6 anos de vendas de uma farmácia de bairro em inteligência estratégica: SQL para explorar, Power BI para comunicar e um dashboard publicado para decidir.</p>
-<div class="meta"><div><b>85.407</b>vendas analisadas</div><div><b>R$ 2,31 mi</b>receita líquida</div><div><b>40+</b>consultas SQL</div><div><b>173</b>medidas DAX</div><div><b>7</b>páginas no dashboard</div><div><b><a href="https://app.powerbi.com/view?r=eyJrIjoiMThlMGVmMjQtNmJkOC00Mjc2LWJlOTEtNjJiYWUxNGUzMjE5IiwidCI6IjAxOGUzMGI2LTcxZWMtNGQzOS1hZTJjLTE5NDk4YmFjMWNjNiJ9" style="color:#fff">Abrir ↗</a></b>dashboard publicado</div></div></div></header>
+<div class="meta"><div><b>85.407</b>vendas analisadas</div><div><b>R$ 2,31 mi</b>receita líquida</div><div><b>40+</b>consultas SQL</div><div><b>183</b>medidas DAX</div><div><b>7</b>páginas no dashboard</div><div><b><a href="https://app.powerbi.com/view?r=eyJrIjoiMThlMGVmMjQtNmJkOC00Mjc2LWJlOTEtNjJiYWUxNGUzMjE5IiwidCI6IjAxOGUzMGI2LTcxZWMtNGQzOS1hZTJjLTE5NDk4YmFjMWNjNiJ9" style="color:#fff">Abrir ↗</a></b>dashboard publicado</div></div></div></header>
 <nav class="toc"><div class="in"><a href="#desafio">O desafio</a><a href="#datacast">O que o Datacast contou</a><a href="#base">A base de dados</a><a href="#migracao">Migração para o SQL Server</a><a href="#sql">Exploração SQL</a><a href="#powerbi">Dashboard</a><a href="#consideracoes">Considerações</a><a href="#entregas">Entregas</a><a href="#cronograma">Cronograma e status</a></div></nav><main><section id="desafio"><h2><span class="n">01</span>O desafio</h2>
 <p class="lead">A Farma Xperiun é uma farmácia de bairro com mais de 6 anos de operação. Ela vende bem, mas a gestão não sabe responder com dados quais produtos sustentam o lucro, se há sazonalidade, como cada turno se comporta, se as metas são batidas e se os descontos corroem a margem. Nosso papel é o de <b>analista de dados estratégico</b>.</p>
 <div class="grid3">
@@ -156,14 +156,14 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 <p class="lead">O Power BI importa as 6 tabelas do SQL Server e transforma os achados em um painel para decidir: uma página inicial com navegação, cinco páginas de análise e uma página de conclusões. Todo texto que descreve dados muda com os filtros.</p>
 <div class="grid2">
 <div class="card"><h4>Modelo</h4><p>Estrela com <code>d_calendario</code> marcada como tabela de datas. A meta fica sem relacionamento e é lida pela medida via <code>TREATAS</code> sobre <code>AnoMes</code>; com filtro de produto, turno ou fornecedor ela fica em branco, porque vale só para a farmácia inteira.</p></div>
-<div class="card"><h4>173 medidas DAX em 10 pastas</h4><p>Base, indicadores, metas, tempo, desconto, mix e ranking, turno e sazonalidade, mais 86 medidas de texto e cor (títulos, subtítulos e contexto da seleção) e 11 com as respostas e recomendações.</p></div>
+<div class="card"><h4>183 medidas DAX em 10 pastas</h4><p>Base, indicadores, metas, tempo, desconto, mix e ranking, turno e sazonalidade, mais 96 medidas de texto, cor e tendência (títulos, subtítulos e contexto da seleção) e 11 com as respostas e recomendações.</p></div>
 <div class="card"><h4>Navegação</h4><p>Só a página Início fica visível. Seis quadros com um número ao vivo levam às páginas, que têm o botão “Voltar ao início”. O filtro de Ano é sincronizado entre as páginas.</p></div>
 <div class="card"><h4>Textos dinâmicos</h4><p>Títulos e subtítulos trazem a conclusão para a seleção atual (ex.: “A noite é o turno mais produtivo: R$ 88,96 por hora”). Nada é fixo se pode mudar: anos completos, mês parcial e líderes são calculados pelos dados.</p></div>
 </div>
 <h3>Páginas do dashboard</h3>
 <table><thead><tr><th>Página</th><th>Pergunta que responde</th></tr></thead><tbody>
 <tr><td>Início</td><td>Onde começar? Seis quadros com um número ao vivo, equipe e período dos dados</td></tr>
-<tr><td>1 · Visão Executiva</td><td>Como está o negócio? Cartões com variação anual, receita x meta, quem fatura x quem dá lucro, semáforo de metas</td></tr>
+<tr><td>1 · Visão Executiva</td><td>Como está o negócio? Cartões com variação anual e o melhor mês de cada métrica, receita x meta, quem fatura x quem dá lucro, semáforo de metas</td></tr>
 <tr><td>2 · Metas</td><td>Batemos a meta? Por quanto? Meta x realizado por ano, crescimento da meta x vendas, gap mês a mês, meses que mais falham</td></tr>
 <tr><td>3 · Produtos e Margem</td><td>O que sustenta o lucro? Receita x margem, margem por categoria, curva ABC, controlados x venda livre</td></tr>
 <tr><td>4 · Operação</td><td>Receita por hora por turno, mapa de calor hora × dia, mix por turno, pagamento, com x sem desconto</td></tr>
@@ -206,7 +206,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 <div class="row"><div class="d">23/11</div><div><b>0 · Ambiente e migração</b> <span class="badge b-ok">Concluído</span><p>Banco migrado para o SQL Server e validado</p></div></div>
 <div class="row"><div class="d">23/11</div><div><b>1 · Exploração SQL</b> <span class="badge b-ok">Concluído</span><p>7 scripts com mais de 40 consultas, achados registrados</p></div></div>
 <div class="row"><div class="d">23 e 24/11</div><div><b>2 · Modelagem no Power BI</b> <span class="badge b-ok">Concluído</span><p>Importação, Power Query, relacionamentos, meta via TREATAS</p></div></div>
-<div class="row"><div class="d">24 e 25/11</div><div><b>3 · Medidas DAX</b> <span class="badge b-ok">Concluído</span><p>173 medidas em 10 pastas, validadas contra o SQL em várias seleções</p></div></div>
+<div class="row"><div class="d">24 e 25/11</div><div><b>3 · Medidas DAX</b> <span class="badge b-ok">Concluído</span><p>183 medidas em 10 pastas, validadas contra o SQL em várias seleções</p></div></div>
 <div class="row"><div class="d">24 e 25/11</div><div><b>4 · Dashboard</b> <span class="badge b-ok">Concluído</span><p>Início, 5 páginas de análise e Considerações finais; textos dinâmicos; publicado na web</p></div></div>
 <div class="row"><div class="d">25/11</div><div><b>5 · Documentação técnica</b> <span class="badge b-ok">Concluído</span><p>Markdown e PDF: SQL, modelo, DAX, como reproduzir e limitações</p></div></div>
 <div class="row"><div class="d">25/11</div><div><b>6 · Apresentação executiva</b> <span class="badge b-ok">Concluído</span><p>6 slides para a diretoria, sem código</p></div></div>
